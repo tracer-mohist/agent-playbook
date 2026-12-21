@@ -52,9 +52,9 @@ All handbook directory names, filenames, and document ids use one parallel patte
 - Use a domain prefix followed by a noun-phrase topic, such as `documentation-policy`.
 - Keep the filename stem identical to `id`.
 - Keep collection part ids in the form `{id}-part-NN`, with a two-digit part number.
-- Keep script filenames in kebab-case, such as `gen-index.py` and `handbook-lint.zig`.
+- Keep Python modules in snake_case, such as `index_gen.py` and `cli.py`.
 
-Reserved names are `README.md`, `AGENTS.md`, `INDEX.md`, `LICENSE`, `Makefile`, and `ruff.toml`. GitHub requires the names under `.github/`.
+Reserved names are `README.md`, `AGENTS.md`, `INDEX.md`, `LICENSE`, `Makefile`, `pyproject.toml`, `ruff.toml`, and `uv.lock`. GitHub requires the names under `.github/`.
 
 ## Proposed taxonomy
 
@@ -71,7 +71,7 @@ These boundaries follow the source clusters. Documentation sources decide where 
 
 ## Directory fan-out
 
-A typical directory holds about five children. Seven children emit a review warning. Nine children are an error. A split-original collection may hold more part files: it warns at 16 children and errors at 24. Hidden files are ignored.
+A typical directory holds about five children. Seven children emit a review warning. Nine children are an error. The repository root uses a higher error threshold because it holds governance and tool configuration. A split-original collection may hold more part files: it warns at 16 children and errors at 24. Hidden files are ignored. Script files follow the same line cap and directory fan-out rules.
 
 ## Local rules
 

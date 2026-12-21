@@ -1,25 +1,31 @@
-.PHONY: fmt fmt-check lint test gen-index check verify-ci install-tools
+.DEFAULT_GOAL := help
 
-install-tools:
-	python3 scripts/playbook.py install-tools
+.PHONY: help install-tools fmt fmt-check lint typecheck test gen-index verify-ci
 
-fmt:
-	python3 scripts/playbook.py fmt
+help:  ## show this help
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+		| awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
 
-fmt-check:
-	python3 scripts/playbook.py fmt-check
+install-tools:  ## install locked development dependencies
+	uv sync --locked
 
-lint:
-	python3 scripts/playbook.py lint
+fmt:  ## format Python automation
+	uv run python scripts/cli.py fmt
 
-test:
-	python3 scripts/playbook.py test
+fmt-check:  ## check Python formatting without writing
+	uv run python scripts/cli.py fmt-check
 
-gen-index:
-	python3 scripts/playbook.py gen-index
+lint:  ## run handbook lint and Ruff
+	uv run python scripts/cli.py lint
 
-check:
-	python3 scripts/playbook.py verify-ci
+typecheck:  ## run mypy in strict mode
+	uv run python scripts/cli.py typecheck
 
-verify-ci:
-	python3 scripts/playbook.py verify-ci
+test:  ## run pytest
+	uv run python scripts/cli.py test
+
+gen-index:  ## regenerate INDEX.md files
+	uv run python scripts/cli.py gen-index
+
+verify-ci:  ## run the same checks as GitHub Actions
+	uv run python scripts/cli.py verify-ci

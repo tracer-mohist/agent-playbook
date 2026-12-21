@@ -12,21 +12,9 @@ Agents should read `AGENTS.md`, `INDEX.md`, and `handbook/INDEX.md` from this re
 
 ## Local checks
 
-Install Zig 0.17.1 and Ruff 0.17.8, then run the blocking local gate:
+Install uv, then run `make help` to list the public targets. The blocking local gate is `make verify-ci`.
 
-```
-make install-tools
-make verify-ci
-```
-
-Useful targets:
-
-- `make gen-index` regenerates `INDEX.md` files.
-- `make fmt` formats Zig and Python automation.
-- `make fmt-check` checks formatting without writing files.
-- `make lint` runs the handbook linter and script lint.
-- `make test` runs Zig and Python unit tests.
-- `make verify-ci` runs the same checks as GitHub Actions.
+The handbook tooling runs on Python 3.12 or later and uses only the standard library at runtime. Development checks use uv, Ruff, mypy, and pytest.
 
 The root `Makefile` and GitHub Actions workflows are orchestration layers only. Concrete implementations live in `scripts/`. Separating orchestration from script implementations keeps local development, git hooks, and GitHub Actions CI idempotent and debuggable.
 

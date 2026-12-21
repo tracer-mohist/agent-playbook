@@ -20,9 +20,11 @@ This file is the global governance document for the agent-playbook repository.
 
 ## Orchestration and scripts
 
-The root `Makefile` exposes thin targets such as `fmt`, `fmt-check`, `lint`, `test`, `gen-index`, and `verify-ci`. Each target delegates to `scripts/playbook.py` or another script. Workflows and hooks must call those targets or the scripts directly. They must not embed inline multi-step command logic.
+The root `Makefile` is self-documenting. Run `make help` to list the public targets. Each target delegates to `scripts/cli.py` through uv. Workflows and hooks must call those targets or the scripts directly. They must not embed inline multi-step command logic.
 
 Separating orchestration from concrete script implementations keeps local development, git hooks, and GitHub Actions CI idempotent and debuggable.
+
+Policy catalogs, diagnostic templates, and index templates live under `scripts/rules/`. Control logic reads those files and does not hardcode the catalogs.
 
 ## Collaboration model
 
@@ -33,7 +35,7 @@ Separating orchestration from concrete script implementations keeps local develo
 
 ## Quality gates
 
-`make verify-ci` is the blocking gate. It checks script formatting, handbook indexes, document lint, script lint, and unit tests. GitHub Actions runs the same gate on every pull request and on every push to `main`.
+The blocking gate is the `verify-ci` target listed by `make help`. GitHub Actions runs the same gate on every pull request and on every push to `main`.
 
 Do not weaken a failing gate to claim success.
 

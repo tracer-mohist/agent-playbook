@@ -1,0 +1,68 @@
+[READ-ERROR]
+text = "unable to read file"
+
+[FM-MISSING]
+text = "handbook document is missing frontmatter"
+
+[FM-FIELD]
+text = "missing required frontmatter field '{field}'"
+
+[FM-KIND]
+text = "kind must be one of {allowed}"
+
+[FM-FIDELITY]
+text = "fidelity must be one of {allowed}"
+
+[FM-BIND]
+text = "{detail}"
+
+[FM-BIND-EMPTY]
+text = "source must not be empty"
+
+[FM-BIND-VERBATIM]
+text = "verbatim documents must name a primary source"
+
+[FM-BIND-ADAPTED]
+text = "adapted documents must name handbook or primary sources"
+
+[NAME-LEXICAL]
+text = "path segment must follow the lexical specification"
+
+[NAME-ID]
+text = "filename stem must match frontmatter id"
+
+[NAME-DOMAIN]
+text = "handbook document id must start with its domain prefix"
+
+[LINE-CAP]
+text = "file has {count} lines; cap is {cap}"
+
+[MD-H1]
+text = "markdown file must contain exactly one H1; found {count}"
+
+[MD-TRAIL]
+text = "trailing whitespace is not allowed"
+
+[MD-EOF]
+text = "{detail}"
+
+[MD-EOF-MISSING]
+text = "file must end with a single newline"
+
+[MD-EOF-EXTRA]
+text = "file must not end with extra blank lines"
+
+[LINK-BROKEN]
+text = "broken relative link '{target}'"
+
+[FANOUT-WARN]
+text = "directory has {count} children; review threshold is {threshold}"
+
+[FANOUT-ERROR]
+text = "directory has {count} children; error threshold is {threshold}"
+
+[INDEX-MISSING]
+text = "required generated INDEX.md is missing"
+
+[INDEX-SYNC]
+text = "INDEX.md does not match generator output"
