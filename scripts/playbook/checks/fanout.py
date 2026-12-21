@@ -31,7 +31,11 @@ def check_fanout(
     catalog: Catalog,
     messages: Messages,
 ) -> list[Diagnostic]:
-    children = iter_children(directory, catalog)
+    children = [
+        child
+        for child in iter_children(directory, catalog)
+        if not child.name.startswith(".")
+    ]
     count = len(children)
     collection = is_collection(directory, catalog)
     warn_at = catalog.collection_fanout_warn if collection else catalog.fanout_warn

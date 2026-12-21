@@ -54,7 +54,7 @@ All handbook directory names, filenames, and document ids use one parallel patte
 - Keep collection part ids in the form `{id}-part-NN`, with a two-digit part number.
 - Keep Python modules in snake_case, such as `index_gen.py` and `cli.py`.
 
-Reserved names are `README.md`, `AGENTS.md`, `INDEX.md`, `LICENSE`, `Makefile`, `pyproject.toml`, `ruff.toml`, and `uv.lock`. GitHub requires the names under `.github/`.
+Reserved names are `README.md`, `AGENTS.md`, `INDEX.md`, `LICENSE`, `Makefile`, `pyproject.toml`, `ruff.toml`, `uv.lock`, `.editorconfig`, `.pre-commit-config.yaml`, `.python-version`, and `.gitignore`. GitHub requires the names under `.github/`.
 
 ## Proposed taxonomy
 

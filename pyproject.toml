@@ -9,6 +9,7 @@ license = "MIT"
 [dependency-groups]
 dev = [
     "mypy>=1.14.0",
+    "pre-commit>=4.0.0",
     "pytest>=8.3.0",
     "ruff>=0.17.0",
 ]

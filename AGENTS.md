@@ -16,7 +16,8 @@ This file is the global governance document for the agent-playbook repository.
 - Do not add parallel decision logs, proposal archives, or hand-maintained file histories.
 - Create a handbook domain directory only when a real document belongs there.
 - Keep generated files generated. Do not hand-edit `INDEX.md`.
-- Put concrete automation in `scripts/`. Keep the root `Makefile`, GitHub workflows, and future git hooks as orchestration layers.
+- Put concrete automation in `scripts/`. Keep the root `Makefile`, GitHub workflows, `.pre-commit-config.yaml`, and git hooks as orchestration layers.
+- Keep `.editorconfig` as the shared text-file contract.
 
 ## Orchestration and scripts
 

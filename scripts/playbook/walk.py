@@ -8,9 +8,10 @@ from playbook.catalog import Catalog
 
 
 def should_skip(name: str, catalog: Catalog) -> bool:
-    if catalog.skip_hidden and name.startswith("."):
+    if name in catalog.skip_dirs:
         return True
-    return name in catalog.skip_dirs
+    hidden_unreserved = name.startswith(".") and name not in catalog.reserved
+    return catalog.skip_hidden and hidden_unreserved
 
 
 def iter_children(directory: Path, catalog: Catalog) -> list[Path]:

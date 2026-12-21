@@ -28,11 +28,15 @@ def cmd_fmt_check() -> None:
     _run([sys.executable, "-m", "ruff", "format", "--check", "scripts"])
 
 
-def cmd_lint() -> None:
+def cmd_handbook_lint() -> None:
     lint_status = run_lint()
-    _run([sys.executable, "-m", "ruff", "check", "scripts"])
     if lint_status != 0:
         raise SystemExit(lint_status)
+
+
+def cmd_lint() -> None:
+    cmd_handbook_lint()
+    _run([sys.executable, "-m", "ruff", "check", "scripts"])
 
 
 def cmd_typecheck() -> None:
@@ -54,12 +58,17 @@ def cmd_gen_index(check: bool) -> None:
     write_indexes()
 
 
+def cmd_pre_commit() -> None:
+    _run([sys.executable, "-m", "pre_commit", "run", "--all-files"])
+
+
 def cmd_verify_ci() -> None:
     cmd_fmt_check()
     cmd_gen_index(check=True)
     cmd_lint()
     cmd_typecheck()
     cmd_test()
+    cmd_pre_commit()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -70,9 +79,11 @@ def main(argv: list[str] | None = None) -> int:
             "fmt",
             "fmt-check",
             "lint",
+            "handbook-lint",
             "typecheck",
             "test",
             "gen-index",
+            "pre-commit",
             "verify-ci",
         ],
     )
@@ -82,8 +93,10 @@ def main(argv: list[str] | None = None) -> int:
         "fmt": cmd_fmt,
         "fmt-check": cmd_fmt_check,
         "lint": cmd_lint,
+        "handbook-lint": cmd_handbook_lint,
         "typecheck": cmd_typecheck,
         "test": cmd_test,
+        "pre-commit": cmd_pre_commit,
         "verify-ci": cmd_verify_ci,
     }
     if args.command == "gen-index":

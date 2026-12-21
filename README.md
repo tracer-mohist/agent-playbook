@@ -14,7 +14,7 @@ Agents should read `AGENTS.md`, `INDEX.md`, and `handbook/INDEX.md` from this re
 
 Install uv, then run `make help` to list the public targets. The blocking local gate is `make verify-ci`.
 
-The handbook tooling runs on Python 3.12 or later and uses only the standard library at runtime. Development checks use uv, Ruff, mypy, and pytest.
+The handbook tooling runs on Python 3.12 or later and uses only the standard library at runtime. Development checks use uv, Ruff, mypy, pytest, EditorConfig, and pre-commit.
 
 The root `Makefile` and GitHub Actions workflows are orchestration layers only. Concrete implementations live in `scripts/`. Separating orchestration from script implementations keeps local development, git hooks, and GitHub Actions CI idempotent and debuggable.
 
