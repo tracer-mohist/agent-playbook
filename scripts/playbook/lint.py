@@ -31,11 +31,6 @@ def lint_tree(root: Path | None = None) -> list[Diagnostic]:
         diagnostics.extend(check_fanout(base, directory, catalog, messages))
     for path in walk_files(base, catalog):
         diagnostics.extend(check_path(base, path, catalog, messages))
-        relative = relative_posix(base, path)
-        if relative == catalog.fixture_dir or relative.startswith(
-            f"{catalog.fixture_dir}/"
-        ):
-            continue
         diagnostics.extend(_check_file(base, path, catalog, messages))
     diagnostics.extend(_check_index(base, messages))
     return diagnostics

@@ -76,7 +76,6 @@ class Catalog:
     handbook_dir: str
     scripts_dir: str
     index_name: str
-    fixture_dir: str
 
 
 @dataclass(frozen=True)
@@ -131,7 +130,6 @@ def load_catalog(root: Path | None = None) -> Catalog:
         handbook_dir=_str(paths, "handbook_dir"),
         scripts_dir=_str(paths, "scripts_dir"),
         index_name=_str(paths, "index_name"),
-        fixture_dir=_str(paths, "fixture_dir"),
     )
 
 

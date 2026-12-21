@@ -71,7 +71,6 @@ part_digits = 2
 handbook_dir = "handbook"
 scripts_dir = "scripts"
 index_name = "INDEX.md"
-fixture_dir = "scripts/tests/fixtures"
 rules_file = "scripts/rules/handbook.toml"
 messages_file = "scripts/rules/messages.toml"
 index_file = "scripts/rules/index.toml"

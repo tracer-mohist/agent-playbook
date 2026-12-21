@@ -26,7 +26,6 @@ warn_unreachable = true
 strict_equality = true
 extra_checks = true
 files = ["scripts"]
-exclude = ["scripts/tests/fixtures"]
 mypy_path = "scripts"
 
 [tool.pytest.ini_options]

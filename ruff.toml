@@ -1,7 +1,6 @@
 target-version = "py312"
 line-length = 88
 preview = false
-exclude = ["scripts/tests/fixtures"]
 
 [lint]
 select = [
@@ -35,6 +34,7 @@ max-complexity = 10
 [lint.per-file-ignores]
 "scripts/cli.py" = ["T20"]
 "scripts/tests/**" = ["S101"]
+"scripts/tests/test_*.py" = ["E402"]
 
 [format]
 indent-style = "space"
