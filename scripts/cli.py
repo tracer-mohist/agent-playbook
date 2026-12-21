@@ -62,6 +62,36 @@ def cmd_pre_commit() -> None:
     _run([sys.executable, "-m", "pre_commit", "run", "--all-files"])
 
 
+def cmd_lint_commit() -> None:
+    parents = subprocess.check_output(
+        ["git", "rev-list", "--parents", "-n", "1", "HEAD"],
+        cwd=repo_root(),
+        text=True,
+    ).split()
+    if len(parents) > 2:
+        return
+    message = subprocess.check_output(
+        ["git", "log", "-1", "--pretty=%B"],
+        cwd=repo_root(),
+        text=True,
+    )
+    message_path = repo_root() / ".git" / "COMMIT_EDITMSG_CHECK"
+    message_path.write_text(message, encoding="utf-8")
+    _run(
+        [
+            sys.executable,
+            "-m",
+            "pre_commit",
+            "run",
+            "lint-commit",
+            "--hook-stage",
+            "commit-msg",
+            "--commit-msg-filename",
+            str(message_path),
+        ]
+    )
+
+
 def cmd_verify_ci() -> None:
     cmd_fmt_check()
     cmd_gen_index(check=True)
@@ -69,6 +99,7 @@ def cmd_verify_ci() -> None:
     cmd_typecheck()
     cmd_test()
     cmd_pre_commit()
+    cmd_lint_commit()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -84,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
             "test",
             "gen-index",
             "pre-commit",
+            "lint-commit",
             "verify-ci",
         ],
     )
@@ -97,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
         "typecheck": cmd_typecheck,
         "test": cmd_test,
         "pre-commit": cmd_pre_commit,
+        "lint-commit": cmd_lint_commit,
         "verify-ci": cmd_verify_ci,
     }
     if args.command == "gen-index":

@@ -1,0 +1,37 @@
+[types]
+feat = "new user visible feature"
+fix = "bug fix"
+docs = "documentation only"
+test = "test only change"
+refactor = "behavior preserving change"
+perf = "performance improvement"
+build = "build or packaging change"
+ci = "continuous integration change"
+chore = "maintenance work"
+style = "formatting only"
+revert = "revert earlier commit"
+
+[rules]
+"**" = ["chore"]
+
+"handbook/**" = ["docs", "chore"]
+"scripts/**" = ["build", "ci", "chore", "test", "refactor"]
+"scripts/rules/**" = ["chore"]
+"scripts/tests/**" = ["test", "chore", "refactor"]
+".github/**" = ["ci", "chore"]
+"config/**" = ["chore", "build"]
+
+"*.md" = ["docs", "chore"]
+"README.md" = ["docs", "chore"]
+"AGENTS.md" = ["docs", "chore"]
+"INDEX.md" = ["docs", "chore"]
+"LICENSE" = ["docs", "chore"]
+
+"pyproject.toml" = ["build", "chore"]
+"uv.lock" = ["build", "chore"]
+"Makefile" = ["build", "chore"]
+"ruff.toml" = ["chore", "style"]
+".editorconfig" = ["chore", "style"]
+".gitignore" = ["chore"]
+".pre-commit-config.yaml" = ["ci", "chore"]
+".python-version" = ["build", "chore"]

@@ -10,6 +10,7 @@ This file is generated. Do not edit it by hand.
 - [LICENSE](LICENSE) — MIT license
 - [Makefile](Makefile) — Orchestration targets
 - [README.md](README.md) — Repository overview
+- [config/](config/)
 - [handbook/](handbook/INDEX.md)
 - [pyproject.toml](pyproject.toml) — Project metadata and tool configuration
 - [ruff.toml](ruff.toml) — Python lint and format rules

@@ -32,6 +32,7 @@ Policy catalogs, diagnostic templates, and index templates live under `scripts/r
 - An Issue defines a proposition in the problem space.
 - A Pull Request delivers one independently reviewable change unit.
 - A Commit records one atomic logical change.
+- Commit messages follow Conventional Commits 1.0.0 and are enforced by lint-commit.
 - Issue text stays in the problem space and does not prescribe an implementation.
 
 ## Quality gates

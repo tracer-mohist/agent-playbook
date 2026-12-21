@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help install-tools hooks pre-commit fmt fmt-check lint typecheck test gen-index verify-ci
+.PHONY: help install-tools hooks pre-commit lint-commit fmt fmt-check lint typecheck test gen-index verify-ci
 
 help:  ## show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -10,10 +10,13 @@ install-tools:  ## install locked development dependencies
 	uv sync --locked
 
 hooks:  ## install git hooks
-	uv run pre-commit install
+	uv run pre-commit install --hook-type pre-commit --hook-type commit-msg
 
 pre-commit:  ## run pre-commit against all files
 	uv run python scripts/cli.py pre-commit
+
+lint-commit:  ## check the current commit message
+	uv run python scripts/cli.py lint-commit
 
 fmt:  ## format Python automation
 	uv run python scripts/cli.py fmt
