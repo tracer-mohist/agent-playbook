@@ -26,7 +26,7 @@ ignore = [
 ]
 
 [lint.isort]
-known-first-party = ["playbook"]
+known-first-party = ["commit_msg", "playbook"]
 
 [lint.mccabe]
 max-complexity = 10

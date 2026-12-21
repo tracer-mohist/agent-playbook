@@ -15,7 +15,7 @@ hooks:  ## install git hooks
 pre-commit:  ## run pre-commit against all files
 	uv run python scripts/cli.py pre-commit
 
-lint-commit:  ## check the current commit message
+lint-commit:  ## check pull request commit messages
 	uv run python scripts/cli.py lint-commit
 
 fmt:  ## format Python automation

@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from commit_msg import write_message_files
 from playbook.catalog import repo_root
 from playbook.index_gen import check_indexes, write_indexes
 from playbook.lint import run_lint
@@ -63,37 +64,20 @@ def cmd_pre_commit() -> None:
 
 
 def cmd_lint_commit() -> None:
-    parents = subprocess.check_output(
-        ["git", "rev-list", "--parents", "-n", "1", "HEAD"],
-        cwd=repo_root(),
-        text=True,
-    ).split()
-    if len(parents) > 2:
-        return
-    message = subprocess.check_output(
-        ["git", "log", "-1", "--pretty=%B"],
-        cwd=repo_root(),
-        text=True,
-    )
-    if message.startswith("Merge "):
-        return
-    lines = [line for line in message.splitlines() if line.strip()]
-    authored = [line for line in lines if not line.startswith("Co-authored-by:")]
-    message_path = repo_root() / ".git" / "COMMIT_EDITMSG_CHECK"
-    message_path.write_text("\n".join(authored) + "\n", encoding="utf-8")
-    _run(
-        [
-            sys.executable,
-            "-m",
-            "pre_commit",
-            "run",
-            "lint-commit",
-            "--hook-stage",
-            "commit-msg",
-            "--commit-msg-filename",
-            str(message_path),
-        ]
-    )
+    for message_path in write_message_files():
+        _run(
+            [
+                sys.executable,
+                "-m",
+                "pre_commit",
+                "run",
+                "lint-commit",
+                "--hook-stage",
+                "commit-msg",
+                "--commit-msg-filename",
+                str(message_path),
+            ]
+        )
 
 
 def cmd_verify_ci() -> None:
