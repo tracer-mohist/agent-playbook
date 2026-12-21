@@ -75,8 +75,10 @@ def cmd_lint_commit() -> None:
         cwd=repo_root(),
         text=True,
     )
+    lines = [line for line in message.splitlines() if line.strip()]
+    authored = [line for line in lines if not line.startswith("Co-authored-by:")]
     message_path = repo_root() / ".git" / "COMMIT_EDITMSG_CHECK"
-    message_path.write_text(message, encoding="utf-8")
+    message_path.write_text("\n".join(authored) + "\n", encoding="utf-8")
     _run(
         [
             sys.executable,
