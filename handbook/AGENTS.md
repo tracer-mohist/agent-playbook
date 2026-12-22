@@ -32,15 +32,22 @@ Every handbook document starts with YAML frontmatter that contains these fields:
 
 The linter rejects a missing or invalid `fidelity` value and rejects a `source` that violates these bindings.
 
-## Line cap and lossless splitting
+## Content-line limits and lossless splitting
 
-A handbook document must contain at most 200 lines.
+Count only content lines after the frontmatter block. Depth is the number of directories between `handbook/` and the document.
 
-When a verbatim original exceeds that cap, split it at section boundaries into a self-similar collection directory:
+- Depth 1, `handbook/<domain>/<doc>.md`: at most 128 content lines.
+- Depth 2, `handbook/<domain>/<topic>/<doc>.md`: at most 64 content lines.
+- Depth 3 or deeper: at most 32 content lines.
+
+Structure and identity come from directory names, filenames, frontmatter, and typography. A handbook document does not need a markdown H1.
+
+When a verbatim original exceeds the limit for its depth, split it at section boundaries into a self-similar collection directory:
 
 - Name the directory with the original document id.
 - Write part files named `{id}-part-01.md`, `{id}-part-02.md`, and so on.
-- Keep each part at or under 200 lines.
+- Keep each part within the content-line limit for its depth.
+- If a natural section still exceeds that limit, split again into a deeper directory.
 - Preserve the original wording and order so the parts reconstruct the source without loss.
 - Give the collection an auto-generated `INDEX.md`.
 
@@ -71,7 +78,7 @@ These boundaries follow the source clusters. Documentation sources decide where 
 
 ## Directory fan-out
 
-A typical directory holds about five children. Seven children emit a review warning. Nine children are an error. The repository root uses a higher error threshold because it holds governance and tool configuration. A split-original collection may hold more part files: it warns at 16 children and errors at 24. Hidden files are ignored. Script files follow the same line cap and directory fan-out rules.
+A typical directory holds about five children. Seven children emit a review warning. Nine children are an error. The repository root uses a higher error threshold because it holds governance and tool configuration. A split-original collection may hold more part files: it warns at 16 children and errors at 24. Hidden files are ignored. Python files under `scripts/` keep a 200-line file cap and follow the same directory fan-out rules.
 
 ## Local rules
 

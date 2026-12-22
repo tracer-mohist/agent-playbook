@@ -1,5 +1,7 @@
 [limits]
-line_cap = 200
+content_line_cap_depth_1 = 128
+content_line_cap_depth_2 = 64
+content_line_cap_depth_3 = 32
 script_line_cap = 200
 fanout_typical = 5
 fanout_warn = 7

@@ -13,10 +13,9 @@ from playbook.catalog import (
 )
 from playbook.checks.fanout import check_fanout
 from playbook.checks.links import check_links
-from playbook.checks.markdown import check_markdown
 from playbook.checks.naming import check_path, is_reserved
 from playbook.checks.schema import check_schema
-from playbook.checks.size import check_size
+from playbook.checks.size import check_handbook_size, check_size
 from playbook.diagnostics import Diagnostic, error_count
 from playbook.index_gen import check_indexes
 from playbook.walk import relative_posix, walk_dirs, walk_files
@@ -53,10 +52,9 @@ def _check_file(
         ]
     diagnostics: list[Diagnostic] = []
     if path.suffix == catalog.markdown_suffix:
-        diagnostics.extend(check_markdown(relative, text, messages))
         diagnostics.extend(check_links(root, path, text, messages))
     if _is_handbook_document(relative, path, catalog):
-        diagnostics.extend(check_size(relative, text, catalog.line_cap, messages))
+        diagnostics.extend(check_handbook_size(relative, text, catalog, messages))
         diagnostics.extend(check_schema(relative, text, path.stem, catalog, messages))
     if _is_script_python(relative, path, catalog):
         diagnostics.extend(

@@ -53,7 +53,9 @@ def load_toml(path: Path) -> dict[str, object]:
 
 @dataclass(frozen=True)
 class Catalog:
-    line_cap: int
+    content_line_cap_depth_1: int
+    content_line_cap_depth_2: int
+    content_line_cap_depth_3: int
     script_line_cap: int
     fanout_warn: int
     fanout_error: int
@@ -107,7 +109,9 @@ def load_catalog(root: Path | None = None) -> Catalog:
     handbook = _table(data, "handbook")
     paths = _table(data, "paths")
     return Catalog(
-        line_cap=_int(limits, "line_cap"),
+        content_line_cap_depth_1=_int(limits, "content_line_cap_depth_1"),
+        content_line_cap_depth_2=_int(limits, "content_line_cap_depth_2"),
+        content_line_cap_depth_3=_int(limits, "content_line_cap_depth_3"),
         script_line_cap=_int(limits, "script_line_cap"),
         fanout_warn=_int(limits, "fanout_warn"),
         fanout_error=_int(limits, "fanout_error"),

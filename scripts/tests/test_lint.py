@@ -48,14 +48,37 @@ def test_valid_docs_pass(base_repo: Path) -> None:
 
 
 def test_oversized_file_fails(base_repo: Path) -> None:
-    extra = "\n".join(f"Line {index}." for index in range(210))
+    extra = "\n".join(f"Line {index}." for index in range(130))
     write_handbook_doc(
         base_repo,
         "documentation",
         "documentation-policy",
-        handbook_doc("documentation-policy", "Project Documentation Policy")
-        + extra
-        + "\n",
+        handbook_doc(
+            "documentation-policy",
+            "Project Documentation Policy",
+            body=extra,
+        ),
+    )
+    write_indexes(base_repo)
+    assert "LINE-CAP" in rule_codes(lint_tree(base_repo))
+
+
+def test_depth_two_content_cap_fails(base_repo: Path) -> None:
+    extra = "\n".join(f"Line {index}." for index in range(65))
+    path = (
+        base_repo
+        / "handbook"
+        / "documentation"
+        / "documentation-history"
+        / "documentation-history-part-01.md"
+    )
+    write(
+        path,
+        handbook_doc(
+            "documentation-history-part-01",
+            "Documentation History, Part 1",
+            body=extra,
+        ),
     )
     write_indexes(base_repo)
     assert "LINE-CAP" in rule_codes(lint_tree(base_repo))

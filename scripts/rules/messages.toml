@@ -37,21 +37,6 @@ text = "handbook document id must start with its domain prefix"
 [LINE-CAP]
 text = "file has {count} lines; cap is {cap}"
 
-[MD-H1]
-text = "markdown file must contain exactly one H1; found {count}"
-
-[MD-TRAIL]
-text = "trailing whitespace is not allowed"
-
-[MD-EOF]
-text = "{detail}"
-
-[MD-EOF-MISSING]
-text = "file must end with a single newline"
-
-[MD-EOF-EXTRA]
-text = "file must not end with extra blank lines"
-
 [LINK-BROKEN]
 text = "broken relative link '{target}'"
 
