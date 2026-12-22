@@ -1,0 +1,42 @@
+target-version = "py312"
+line-length = 88
+preview = false
+
+[lint]
+select = [
+    "A",
+    "ANN",
+    "ARG",
+    "B",
+    "C4",
+    "C90",
+    "E",
+    "F",
+    "I",
+    "N",
+    "PTH",
+    "RET",
+    "RUF",
+    "SIM",
+    "UP",
+    "W",
+]
+ignore = [
+    "E501",
+]
+
+[lint.isort]
+known-first-party = ["commit_msg", "playbook"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.per-file-ignores]
+"scripts/cli.py" = ["T20"]
+"scripts/tests/**" = ["S101"]
+"scripts/tests/test_*.py" = ["E402"]
+
+[format]
+indent-style = "space"
+quote-style = "double"
+line-ending = "lf"

@@ -1,0 +1,76 @@
+[limits]
+line_cap = 200
+script_line_cap = 200
+fanout_typical = 5
+fanout_warn = 7
+fanout_error = 9
+root_fanout_error = 12
+collection_fanout_warn = 16
+collection_fanout_error = 24
+
+[names]
+reserved = [
+    "README.md",
+    "AGENTS.md",
+    "INDEX.md",
+    "LICENSE",
+    "Makefile",
+    "pyproject.toml",
+    "ruff.toml",
+    "uv.lock",
+    ".editorconfig",
+    ".pre-commit-config.yaml",
+    ".python-version",
+    ".gitignore",
+]
+skip_dirs = [
+    ".git",
+    ".cache",
+    ".venv",
+    "__pycache__",
+    ".ruff_cache",
+    ".mypy_cache",
+    ".pytest_cache",
+]
+skip_hidden = true
+python_suffix = ".py"
+markdown_suffix = ".md"
+
+[handbook]
+kinds = ["principle", "guide", "policy"]
+fidelity = ["verbatim", "adapted"]
+domains = [
+    "values",
+    "documentation",
+    "communication",
+    "collaboration",
+    "quality",
+    "autonomy",
+]
+required_fields = ["id", "title", "summary", "kind", "source", "fidelity"]
+primary_sources = [
+    "msg-0190",
+    "msg-0201",
+    "msg-0214",
+    "msg-0264",
+    "msg-0300",
+    "msg-0326",
+    "msg-0337",
+    "msg-0505",
+    "msg-0539",
+    "msg-0950",
+    "msg-1522",
+    "msg-1555",
+    "values-and-operating-principles",
+]
+adapted_local_source = "handbook"
+part_marker = "-part-"
+part_digits = 2
+
+[paths]
+handbook_dir = "handbook"
+scripts_dir = "scripts"
+index_name = "INDEX.md"
+rules_file = "scripts/rules/handbook.toml"
+messages_file = "scripts/rules/messages.toml"
+index_file = "scripts/rules/index.toml"

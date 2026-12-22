@@ -1,0 +1,35 @@
+[project]
+name = "agent-playbook"
+version = "0.1.0"
+description = "Reusable engineering handbook for agents maintaining GitHub repositories"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14.0",
+    "pre-commit>=4.0.0",
+    "pytest>=8.3.0",
+    "ruff>=0.17.0",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_return_any = true
+warn_unreachable = true
+strict_equality = true
+extra_checks = true
+files = ["scripts"]
+mypy_path = "scripts"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["scripts/tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --import-mode=importlib"
