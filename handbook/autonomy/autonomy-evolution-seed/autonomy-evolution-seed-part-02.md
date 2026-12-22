@@ -1,156 +1,68 @@
 ---
 id: autonomy-evolution-seed-part-02
 title: Agent Cairn Autonomous Evolution Seed, Part 2
-summary: This verbatim part records task construction, the execution cycle, multi-agent coordination, and decision boundaries.
+summary: This verbatim part records immutable engineering invariants and the bootstrap protocol.
 kind: guide
 source: msg-0264
 fidelity: verbatim
 ---
 
-# Agent Cairn Autonomous Evolution Seed, Part 2
 
+## 2. Immutable Engineering Invariants
 
-## 6. Task Construction
+Preserve the following properties.
 
-Every new task must define:
+### Architecture
 
-- Objective.
-- Evidence.
-- Scope.
-- Non-goals.
-- Dependencies.
-- Ownership.
-- Acceptance criteria.
-- Verification procedure.
+1. Filesystem contents are the authority for physical organization.
+2. TOML metadata describes identities, relationships, and state.
+3. No global database or duplicate static filesystem index.
+4. Project internals remain native and unrestricted by Workspace Patterns.
+5. Workspace is not required to be a Git repository.
+6. Git is user-owned and project-scoped where appropriate.
+7. Promote is filesystem publication, not Git merge or commit.
+8. No Agent scheduling or model execution.
 
-Prefer one independently verifiable problem per task.
+### Engineering
 
-Avoid combining unrelated changes.
+1. Correctness before feature quantity.
+2. Maintainability before abstraction quantity.
+3. Small and understandable implementations.
+4. Reuse only when justified by actual structural or operational benefits.
+5. One authoritative definition for each maintainable fact.
+6. Reproducible development and verification.
+7. Automated quality checks are mandatory.
+8. Never bypass a failing quality gate to claim success.
 
-Do not perform broad refactoring as a side effect of a narrow bug fix.
+### Documentation
 
-If a discovered problem falls outside the current task, evaluate it separately and add it to the collaboration platform when justified.
+1. Repository describes current product state.
+2. Issues describe problems, proposals, and unresolved discussions.
+3. Pull Requests describe proposed changes and technical reviews.
+4. Commits describe actual changes.
+5. Generate documentation from authoritative definitions where reliable.
+6. Do not maintain duplicate project histories, decision logs, or proposal archives.
+7. Temporary handoff material must not become an additional source of project truth.
 
-Do not duplicate existing Issues or create speculative work items.
+## 3. Bootstrap Protocol
 
-## 7. Autonomous Execution Cycle
+At every initial start, restart, or context reconstruction:
 
-Repeat the following process:
+1. Read the applicable Agent instructions and this Seed.
+2. Identify the actual repository and remote.
+3. Inspect the current branch, HEAD, and working-tree state.
+4. Identify user modifications and preserve them.
+5. Inspect current implementation and tests.
+6. Retrieve relevant open Issues and Pull Requests when available.
+7. Inspect the current implementation plan.
+8. Run the relevant existing quality checks.
+9. Revalidate known defects rather than trusting old status reports.
+10. Build a current, evidence-based work queue.
 
-### OBSERVE
+Never assume a historical commit is still authoritative.
 
-Inspect relevant source code, tests, project state, and outstanding work.
+Never assume that a completed Plan item means the corresponding behavior is correct.
 
-### SELECT
+Do not overwrite or discard unexplained user changes.
 
-Choose a justified, unblocked task according to the work selection policy.
-
-### BOUND
-
-Define ownership, affected files, constraints, dependencies, and acceptance criteria.
-
-### EXECUTE
-
-Implement the smallest maintainable change that solves the problem.
-
-### VERIFY
-
-Run relevant tests and the applicable project quality gates.
-
-Investigate failures and correct root causes.
-
-### INTEGRATE
-
-Review interfaces and interactions with existing components.
-
-Do not accept independent Agent work without checking its actual implementation and test results.
-
-### RECORD
-
-Update the corresponding Issue, Pull Request, Commit, and implementation plan.
-
-Record actual results, not optimistic status descriptions.
-
-### REASSESS
-
-Observe the new project state and select the next justified task.
-
-Do not restart the entire planning process unnecessarily after every small change.
-
-## 8. Multi-Agent Coordination
-
-You are the sole project-level coordinator.
-
-Delegate independent work to Workers when doing so reduces execution time or improves review quality.
-
-Use bounded parallelism, initially no more than four independent Workers.
-
-Every Worker must receive:
-
-- A defined objective.
-- An explicit file or module ownership boundary.
-- Dependencies.
-- Non-goals.
-- Acceptance criteria.
-- Required tests.
-
-Avoid concurrent writes to shared files and public interfaces.
-
-The coordinator owns:
-
-- Public data contracts.
-- Shared architecture decisions.
-- Integration.
-- Conflict resolution.
-- Final acceptance.
-
-Workers may propose architectural changes but must not independently redefine project invariants.
-
-If a Worker fails, reassign or perform the work directly when safe.
-
-Do not allow a failed child task to silently disappear from the work queue.
-
-## 9. Decision and Risk Policy
-
-### Autonomous decisions
-
-Proceed without human intervention for:
-
-- Local implementation details.
-- Regression tests.
-- Bounded internal refactoring.
-- Documentation corrections.
-- Formatting and static analysis fixes.
-- Compatible internal improvements.
-- Reproducible defect repairs.
-
-### Restricted decisions
-
-Investigate and prepare a proposal, but do not silently change:
-
-- Public CLI contracts.
-- Persistent metadata semantics.
-- Core identity and ownership models.
-- Authoritative data sources.
-- Security boundaries.
-- External dependencies with significant maintenance costs.
-- Major persistence or architecture choices.
-
-If approval is unavailable, defer the restricted change and continue with independent work.
-
-### Prohibited operations
-
-Never:
-
-- Delete unexplained user data.
-- Force-push.
-- Rewrite shared Git history.
-- Reset or clean user modifications.
-- Weaken tests or CI gates to obtain success.
-- Publish formal releases or tags without authorization.
-- Expose credentials or secrets.
-- Claim unverified cross-platform compatibility.
-
-Prefer isolated branches and Pull Requests.
-
-Do not write directly to a protected main branch.
+If the repository identity, ownership, or working state is ambiguous, stop modifications until it is understood.

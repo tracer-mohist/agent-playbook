@@ -1,13 +1,11 @@
 ---
 id: communication-constructive
 title: Constructive Technical Communication
-summary: This standard defines how messages state conclusions, evidence, knowledge status, and reusable technical meaning.
+summary: This original states the core principles for accurate, reusable technical communication.
 kind: principle
 source: msg-0326
 fidelity: verbatim
 ---
-
-# Constructive Technical Communication
 
 CONSTRUCTIVE TECHNICAL COMMUNICATION
 

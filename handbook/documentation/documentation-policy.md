@@ -7,8 +7,6 @@ source: msg-0190
 fidelity: verbatim
 ---
 
-# Project Documentation Policy
-
 PROJECT DOCUMENTATION POLICY
 
 1. PURPOSE
