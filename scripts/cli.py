@@ -1,18 +1,14 @@
-"""Thin command-line entry point for handbook automation."""
+# @path[scripts/cli.py]
+"""Command line entrypoint for agent-playbook checks and automation."""
 
 from __future__ import annotations
 
 import argparse
 import subprocess
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from commit_msg import write_message_files
-from playbook.catalog import repo_root
-from playbook.index_gen import check_indexes, write_indexes
-from playbook.lint import run_lint
+from check_playbook import main as run_playbook_check
+from commit_msg import repo_root, write_message_files
 
 
 def _run(command: list[str]) -> None:
@@ -29,14 +25,14 @@ def cmd_fmt_check() -> None:
     _run([sys.executable, "-m", "ruff", "format", "--check", "scripts"])
 
 
-def cmd_handbook_lint() -> None:
-    lint_status = run_lint()
-    if lint_status != 0:
-        raise SystemExit(lint_status)
+def cmd_playbook_check() -> None:
+    code = run_playbook_check([])
+    if code != 0:
+        raise SystemExit(code)
 
 
 def cmd_lint() -> None:
-    cmd_handbook_lint()
+    cmd_playbook_check()
     _run([sys.executable, "-m", "ruff", "check", "scripts"])
 
 
@@ -46,17 +42,6 @@ def cmd_typecheck() -> None:
 
 def cmd_test() -> None:
     _run([sys.executable, "-m", "pytest"])
-
-
-def cmd_gen_index(check: bool) -> None:
-    if check:
-        problems = check_indexes()
-        if problems:
-            for relative, rule in problems:
-                print(f"{relative}:1: [{rule}]", file=sys.stderr)
-            raise SystemExit(1)
-        return
-    write_indexes()
 
 
 def cmd_pre_commit() -> None:
@@ -82,7 +67,6 @@ def cmd_lint_commit() -> None:
 
 def cmd_verify_ci() -> None:
     cmd_fmt_check()
-    cmd_gen_index(check=True)
     cmd_lint()
     cmd_typecheck()
     cmd_test()
@@ -98,31 +82,26 @@ def main(argv: list[str] | None = None) -> int:
             "fmt",
             "fmt-check",
             "lint",
-            "handbook-lint",
+            "playbook-check",
             "typecheck",
             "test",
-            "gen-index",
             "pre-commit",
             "lint-commit",
             "verify-ci",
         ],
     )
-    parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     commands = {
         "fmt": cmd_fmt,
         "fmt-check": cmd_fmt_check,
         "lint": cmd_lint,
-        "handbook-lint": cmd_handbook_lint,
+        "playbook-check": cmd_playbook_check,
         "typecheck": cmd_typecheck,
         "test": cmd_test,
         "pre-commit": cmd_pre_commit,
         "lint-commit": cmd_lint_commit,
         "verify-ci": cmd_verify_ci,
     }
-    if args.command == "gen-index":
-        cmd_gen_index(check=args.check)
-        return 0
     commands[args.command]()
     return 0
 

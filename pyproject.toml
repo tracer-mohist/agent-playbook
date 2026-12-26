@@ -31,5 +31,6 @@ mypy_path = "scripts"
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["scripts/tests"]
+pythonpath = ["scripts"]
 python_files = ["test_*.py"]
 addopts = "-ra --import-mode=importlib"

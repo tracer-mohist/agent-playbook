@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help install-tools hooks pre-commit lint-commit fmt fmt-check lint typecheck test gen-index verify-ci
+.PHONY: help install-tools hooks pre-commit lint-commit fmt fmt-check lint check typecheck test verify-ci
 
 help:  ## show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -24,7 +24,10 @@ fmt:  ## format Python automation
 fmt-check:  ## check Python formatting without writing
 	uv run python scripts/cli.py fmt-check
 
-lint:  ## run handbook lint and Ruff
+check:  ## run playbook structure and content checks
+	uv run python scripts/cli.py playbook-check
+
+lint:  ## run playbook check and Ruff
 	uv run python scripts/cli.py lint
 
 typecheck:  ## run mypy in strict mode
@@ -32,9 +35,6 @@ typecheck:  ## run mypy in strict mode
 
 test:  ## run pytest
 	uv run python scripts/cli.py test
-
-gen-index:  ## regenerate INDEX.md files
-	uv run python scripts/cli.py gen-index
 
 verify-ci:  ## run the same checks as GitHub Actions
 	uv run python scripts/cli.py verify-ci

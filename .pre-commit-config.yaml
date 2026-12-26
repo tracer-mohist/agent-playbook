@@ -3,6 +3,13 @@ default_install_hook_types:
   - commit-msg
 
 repos:
+  - repo: https://github.com/D7x7z49/fix-headers-hook
+    rev: v0.3.0
+    hooks:
+      - id: fix-headers
+        files: '^(?:AGENTS\.md|(?:rule|experience|scripts)/)'
+        exclude: '\.ebnf$'
+
   - repo: https://github.com/D7x7z49/lint-editor
     rev: v0.4.0
     hooks:
@@ -46,15 +53,9 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
-      - id: handbook-lint
-        name: handbook lint
-        entry: uv run python scripts/cli.py handbook-lint
-        language: system
-        pass_filenames: false
-        always_run: true
-      - id: handbook-index
-        name: handbook index check
-        entry: uv run python scripts/cli.py gen-index --check
+      - id: check-playbook
+        name: check playbook
+        entry: uv run python scripts/cli.py playbook-check
         language: system
         pass_filenames: false
         always_run: true
