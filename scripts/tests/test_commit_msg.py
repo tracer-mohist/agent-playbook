@@ -39,3 +39,28 @@ def test_pull_request_tip_uses_merge_second_parent(tmp_path: Path) -> None:
     assert pull_request_tip(tmp_path) == feature
     assert commits_to_check(tmp_path) == [feature]
     assert "chore: add lint-commit config" in normalized_message(tmp_path, feature)
+
+
+def test_normalized_message_preserves_blank_line_before_body(tmp_path: Path) -> None:
+    _git(tmp_path, "init")
+    _git(tmp_path, "config", "user.email", "dev@example.com")
+    _git(tmp_path, "config", "user.name", "Dev")
+    (tmp_path / "README.md").write_text("# Base\n", encoding="utf-8")
+    _git(tmp_path, "add", "README.md")
+    _git(
+        tmp_path,
+        "commit",
+        "-m",
+        "chore: squash merge commit",
+        "-m",
+        "* chore: inner commit\n\nCo-authored-by: Bot <bot@example.com>",
+    )
+    head = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"],
+        cwd=tmp_path,
+        text=True,
+    ).strip()
+    assert (
+        normalized_message(tmp_path, head)
+        == "chore: squash merge commit\n\n* chore: inner commit\n"
+    )

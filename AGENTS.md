@@ -53,8 +53,9 @@ DOMAINS
 - `rule/autonomy/` for execution cycles, work selection, resource budgets, and voluntary halting
 - `rule/collaboration/` for Issue, Pull Request, Commit boundaries, and GitHub workflows
 - `rule/communication/` for technical expression, repository language, and epistemic integrity
+- `rule/design/` for content-logic separation, Macro abstraction, and directory structure
 - `rule/documentation/` for authoritative sources and project history reconstruction
-- `rule/quality/` for automated code quality and maintainability constraints
+- `rule/quality/` for code constraints, fragile-boundary test design, and Makefile orchestration
 - `experience/playbook/` for source distillation and architecture decisions
 - `reference/` for verbatim source texts and operating values
 

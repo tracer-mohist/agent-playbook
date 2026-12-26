@@ -13,10 +13,8 @@ ENFORCEMENT
 - justify every strict rule by collaboration value in readability, reviewability, and long-term maintainability
 - back every mandatory rule with automated local and Continuous Integration (CI) gates using authoritative repository targets
 - require explicit scope and rationale for any rule exception and avoid silent suppressions
-- prioritize tests on fragile or unstable boundaries and omit bloated tests that add maintenance cost without behavioral value
 
-SEPARATION
-- separate content with independent semantics, change cycles, or maintainers from program control logic through explicit interfaces
+TOOLING
 - keep tooling simple and non-overlapping across EditorConfig, commit checks, linters, and repository-specific validators
 
 ---
