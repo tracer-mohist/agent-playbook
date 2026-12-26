@@ -95,8 +95,11 @@ def commits_to_check(root: Path | None = None) -> list[str]:
 
 def normalized_message(root: Path, sha: str) -> str:
     message = _git(root, "log", "-1", "--pretty=%B", sha)
-    lines = [line for line in message.splitlines() if line.strip()]
-    authored = [line for line in lines if not line.startswith("Co-authored-by:")]
+    authored = [
+        line for line in message.splitlines() if not line.startswith("Co-authored-by:")
+    ]
+    while authored and not authored[-1].strip():
+        authored.pop()
     return "\n".join(authored) + "\n"
 
 
