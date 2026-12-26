@@ -24,6 +24,6 @@ DELEGATION
 - reassign or handle a failed worker task explicitly so no failed task disappears silently
 
 REFERENCE
-- full autonomous seed context in <reference/agent-cairn/autonomous-evolution-seed.md>
+- full autonomous seed context in <reference/autonomous-evolution-seed.md>
 
 ---

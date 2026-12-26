@@ -27,6 +27,6 @@ PRESERVATION
 - forbid any agent from raising global budgets, weakening mandatory gates, changing project mission, or authorizing destructive operations
 
 REFERENCE
-- full protocol in <reference/autonomy/resource-halting-protocol.md>
+- full protocol in <reference/resource-halting-protocol.md>
 
 ---

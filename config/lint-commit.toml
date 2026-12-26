@@ -30,7 +30,6 @@ revert = "revert earlier commit"
 "pyproject.toml" = ["build", "chore"]
 "uv.lock" = ["build", "chore"]
 "Makefile" = ["build", "chore", "refactor"]
-"ruff.toml" = ["chore", "style", "refactor"]
 ".editorconfig" = ["chore", "style"]
 ".gitignore" = ["chore"]
 ".pre-commit-config.yaml" = ["ci", "chore", "refactor"]
