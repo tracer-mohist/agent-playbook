@@ -120,3 +120,26 @@ def test_fanout_over_seven_emits_warning_not_error(tmp_path: Path) -> None:
     result = check_repo(repo)
     assert result.errors == []
     assert any("review signal > 7" in warn for warn in result.warnings)
+
+
+def test_enforces_single_blank_lines_and_no_trailing_periods(tmp_path: Path) -> None:
+    repo = _minimal_repo(tmp_path)
+    _write(
+        repo,
+        "rule/core/no-blank-before-footer.rule.md",
+        "<!-- @path[rule/core/no-blank-before-footer.rule.md] -->\n<!-- summary -->\n\nSCOPE\n- valid item\n---\n",
+    )
+    _write(
+        repo,
+        "rule/core/double-blank.rule.md",
+        "<!-- @path[rule/core/double-blank.rule.md] -->\n<!-- summary -->\n\nSCOPE\n- valid item\n\n\nOTHER\n- second item\n\n---\n",
+    )
+    _write(
+        repo,
+        "rule/core/trailing-period.rule.md",
+        "<!-- @path[rule/core/trailing-period.rule.md] -->\n<!-- summary -->\n\nSCOPE\n- item with period.\n\n---\n",
+    )
+    errors = check_repo(repo).errors
+    assert any("one blank line" in err for err in errors)
+    assert any("unexpected blank line" in err for err in errors)
+    assert any("omit trailing period" in err for err in errors)

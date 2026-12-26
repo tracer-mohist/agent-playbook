@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KEBAB = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PART_SLICE = re.compile(r"(?:^|-)part-\d+(?:$|-)")
-SCOPE_LABEL = re.compile(r"^[A-Z][A-Z ]*$")
+SCOPE_LABEL = re.compile(r"^[A-Z]+(?: [A-Z]+)*$")
 MD_HEADING = re.compile(r"^#{1,6}\s")
 MD_TABLE = re.compile(r"^\|.*\|$")
 REF_POINTER = re.compile(r"(?<!`)<(reference/[a-zA-Z0-9._/-]+)>")
@@ -100,9 +100,15 @@ def _check_no_headings_or_tables(
             result.fail(rel, f"line {lineno}: Markdown tables are forbidden")
 
 
-def _read_list_items(lines: list[str], idx: int, end: int) -> tuple[int, int]:
+def _read_list_items(
+    lines: list[str], idx: int, end: int, rel: str, result: CheckResult
+) -> tuple[int, int]:
     items = 0
     while idx < end and lines[idx].startswith("- "):
+        if lines[idx].endswith("."):
+            result.fail(
+                rel, f"line {idx + 1}: omit trailing period on rule or experience items"
+            )
         items += 1
         idx += 1
     return idx, items
@@ -117,19 +123,25 @@ def _check_rule_body(lines: list[str], rel: str, result: CheckResult) -> None:
     end = len(lines) - 1
     while idx < end:
         if lines[idx] == "":
-            idx += 1
-            continue
+            result.fail(
+                rel, f"line {idx + 1}: unexpected blank line before section label"
+            )
+            return
         if not SCOPE_LABEL.match(lines[idx]):
             result.fail(rel, f"line {idx + 1}: expected ALL CAPS section label")
             return
         sections += 1
-        idx, items = _read_list_items(lines, idx + 1, end)
+        idx, items = _read_list_items(lines, idx + 1, end, rel, result)
         if items == 0:
             result.fail(rel, f"line {idx}: section must contain at least one `- ` item")
             return
-        if idx < end and lines[idx] != "":
-            result.fail(rel, f"line {idx + 1}: list items must start with `- `")
+        if idx >= end or lines[idx] != "":
+            result.fail(
+                rel,
+                f"line {idx + 1}: each section must end with one blank line before the next section or `---`",
+            )
             return
+        idx += 1
     if sections == 0:
         result.fail(rel, "rule file must define at least one section")
 
@@ -143,8 +155,10 @@ def _check_experience_body(lines: list[str], rel: str, result: CheckResult) -> N
     labels: list[str] = []
     while idx < end:
         if lines[idx] == "":
-            idx += 1
-            continue
+            result.fail(
+                rel, f"line {idx + 1}: unexpected blank line before experience section"
+            )
+            return
         label = lines[idx]
         if label not in {"STEP.", "NOTE."}:
             result.fail(
@@ -152,15 +166,19 @@ def _check_experience_body(lines: list[str], rel: str, result: CheckResult) -> N
             )
             return
         labels.append(label)
-        idx, items = _read_list_items(lines, idx + 1, end)
+        idx, items = _read_list_items(lines, idx + 1, end, rel, result)
         if items == 0:
             result.fail(
                 rel, f"line {idx}: `{label}` must contain at least one `- ` item"
             )
             return
-        if idx < end and lines[idx] != "":
-            result.fail(rel, f"line {idx + 1}: list items must start with `- `")
+        if idx >= end or lines[idx] != "":
+            result.fail(
+                rel,
+                f"line {idx + 1}: each section must end with one blank line before the next section or `---`",
+            )
             return
+        idx += 1
     if labels not in (["STEP."], ["STEP.", "NOTE."]):
         result.fail(
             rel, "experience must contain `STEP.` and at most one trailing `NOTE.`"

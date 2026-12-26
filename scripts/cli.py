@@ -49,20 +49,25 @@ def cmd_pre_commit() -> None:
 
 
 def cmd_lint_commit() -> None:
-    for message_path in write_message_files():
-        _run(
-            [
-                sys.executable,
-                "-m",
-                "pre_commit",
-                "run",
-                "lint-commit",
-                "--hook-stage",
-                "commit-msg",
-                "--commit-msg-filename",
-                str(message_path),
-            ]
-        )
+    message_paths = write_message_files()
+    try:
+        for message_path in message_paths:
+            _run(
+                [
+                    sys.executable,
+                    "-m",
+                    "pre_commit",
+                    "run",
+                    "lint-commit",
+                    "--hook-stage",
+                    "commit-msg",
+                    "--commit-msg-filename",
+                    str(message_path),
+                ]
+            )
+    finally:
+        for message_path in message_paths:
+            message_path.unlink(missing_ok=True)
 
 
 def cmd_verify_ci() -> None:
