@@ -1,3 +1,4 @@
+# @path[scripts/tests/test_commit_msg.py]
 """Commit-message selection checks for merge and branch tips."""
 
 from __future__ import annotations

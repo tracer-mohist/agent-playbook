@@ -1,3 +1,4 @@
+# @path[scripts/commit_msg.py]
 """Select and normalize pull request commit messages for lint-commit."""
 
 from __future__ import annotations
@@ -5,9 +6,12 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from playbook.catalog import repo_root
-
 CONFIG_PATH = "config/lint-commit.toml"
+
+
+def repo_root() -> Path:
+    """Return the repository root directory."""
+    return Path(__file__).resolve().parents[1]
 
 
 def _git(root: Path, *args: str) -> str:

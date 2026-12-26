@@ -1,46 +1,61 @@
-# Agent Governance
+<!-- @path[AGENTS.md] -->
+<!-- reading map and constitution for agent-playbook -->
 
-This file is the global governance document for the agent-playbook repository.
+PURPOSE
+- define the layout, reading order, and category boundaries for this handbook
+- govern reusable engineering rules for agents maintaining GitHub repositories
+- serve as the entry point without replacing domain rule files
 
-## Language and writing
+LAYOUT
+- keep normative rules in `rule/` under domain directories
+- keep episodic precedent and distillation records in `experience/`
+- keep verbatim read-only source documents in `reference/`
+- name a prose rule `<name>.rule.md`, a grammar `<name>.ebnf`, and an experience `<name>.exp.md`
+- keep `AGENTS.md` as the only handbook map at the repository root
 
-- Write every repository document in English.
-- Use complete sentences and stable technical terms.
-- Prefer lists over markdown tables in governance documents.
-- State conclusions first, then supporting conditions and evidence.
-- Keep one authoritative location for each maintained fact.
+READING
+- read this map before loading any domain file
+- read `rule/core/` before authoring or editing a rule or experience
+- read a domain rule in `rule/<domain>/` before acting in that domain
+- read `experience/` only when precedent or design rationale matters
+- read `reference/` only when tracing a rule back to its verbatim source
 
-## Directory rules
+RULE
+- treat a rule as normative, abstract, and stateless
+- use a rule directly for action and validation
+- keep one coherent concept per file without mechanical `-part-NN` slicing
+- forbid Markdown `#` headings inside `.rule.md` and `.exp.md` files
 
-- Keep repository state in Git. Keep proposals, reviews, and change history in Issues and Pull Requests.
-- Do not add parallel decision logs, proposal archives, or hand-maintained file histories.
-- Create a handbook domain directory only when a real document belongs there.
-- Keep generated files generated. Do not hand-edit `INDEX.md`.
-- Put concrete automation in `scripts/`. Keep the root `Makefile`, GitHub workflows, `.pre-commit-config.yaml`, and git hooks as orchestration layers.
-- Keep `.editorconfig` as the shared text-file contract.
+EXPERIENCE
+- treat an experience as episodic, contextual, and stateful
+- use `STEP.` and `NOTE.` to record what happened and why
+- never treat an experience as a normative override
 
-## Orchestration and scripts
+REFERENCE
+- treat `reference/` as a read-only verbatim archive of long originals and external stance
+- exempt `reference/` from active rule line limits and rule block syntax
+- point from a rule to its source with `<reference/...>` rather than duplicating prose
 
-The root `Makefile` is self-documenting. Run `make help` to list the public targets. Each target delegates to `scripts/cli.py` through uv. Workflows and hooks must call those targets or the scripts directly. They must not embed inline multi-step command logic.
+BUDGET
+- enforce depth-tiered content-line caps excluding leading HTML comment headers
+- keep depth 1 files such as `AGENTS.md` within 128 content lines
+- keep depth 2 files under `rule/<domain>/` or `experience/<domain>/` within 64 content lines
+- keep depth 3 or deeper files within 32 content lines
+- treat directory counts of 5, 7, and 9 as review signals rather than forced trim targets
 
-Separating orchestration from concrete script implementations keeps local development, git hooks, and GitHub Actions CI idempotent and debuggable.
+CONFLICT
+- let a rule win when a rule conflicts with an experience or a reference
+- let a closer domain or local repository rule refine a general rule without breaking higher constraints
+- escalate a genuine conflict to a human instead of inventing a third rule
 
-Policy catalogs, diagnostic templates, and index templates live under `scripts/rules/`. Control logic reads those files and does not hardcode the catalogs.
+DOMAINS
+- `rule/core/` for rule authoring, document structure, writing style, and file grammars
+- `rule/autonomy/` for execution cycles, work selection, resource budgets, and voluntary halting
+- `rule/collaboration/` for Issue, Pull Request, Commit boundaries, and GitHub workflows
+- `rule/communication/` for technical expression, repository language, and epistemic integrity
+- `rule/documentation/` for authoritative sources and project history reconstruction
+- `rule/quality/` for automated code quality and maintainability constraints
+- `experience/playbook/` for source distillation and architecture decisions
+- `reference/` for verbatim source texts and operating values
 
-## Collaboration model
-
-- An Issue defines a proposition in the problem space.
-- A Pull Request delivers one independently reviewable change unit.
-- A Commit records one atomic logical change.
-- Commit messages follow Conventional Commits 1.0.0 and are enforced by lint-commit.
-- Issue text stays in the problem space and does not prescribe an implementation.
-
-## Quality gates
-
-The blocking gate is the `verify-ci` target listed by `make help`. GitHub Actions runs the same gate on every pull request and on every push to `main`.
-
-Do not weaken a failing gate to claim success.
-
-## Handbook fidelity
-
-Readers and agents must be able to tell whether a handbook document is an exact primary original or adapted content. `handbook/AGENTS.md` defines the required frontmatter fields, including `fidelity`.
+---

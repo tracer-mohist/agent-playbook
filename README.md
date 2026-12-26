@@ -1,32 +1,23 @@
 # Agent Playbook
 
-This repository is a reusable English engineering handbook for agents that maintain GitHub repositories. It stores stable guidance, authoring rules, and the automation that keeps those documents consistent.
+This repository is a reusable English engineering handbook for agents that maintain GitHub repositories. It separates active rules, episodic experience, and verbatim source archives so agents can load compact normative guidance on demand without losing provenance.
 
-## How other repositories reference this playbook
+## How to use this handbook
 
-A consuming repository should point agents at this playbook by URL:
+Consuming repositories should reference this playbook by URL:
 
 `https://github.com/tracer-mohist/agent-playbook`
 
-Agents should read `AGENTS.md`, `INDEX.md`, and `handbook/INDEX.md` from this repository. They should not copy handbook text into local files. A consuming repository keeps a local `AGENTS.md` only for rules that differ from this playbook.
+Start with `AGENTS.md` for the reading map, category boundaries, and conflict resolution order. Do not copy handbook rules into consuming repositories; keep a local `AGENTS.md` only for repository-specific deltas.
+
+## Repository layout
+
+- `AGENTS.md` is the root reading map and handbook constitution.
+- `rule/` holds active, stateless, normative `.rule.md` rules and `.ebnf` grammars organized by domain.
+- `experience/` holds episodic `.exp.md` precedent and distillation records.
+- `reference/` holds read-only verbatim originals and external operating values.
+- `scripts/` holds the lightweight Python checker, commit-message selector, and boundary tests.
 
 ## Local checks
 
-Install uv, then run `make help` to list the public targets. The blocking local gate is `make verify-ci`.
-
-The handbook tooling runs on Python 3.12 or later and uses only the standard library at runtime. Development checks use uv, Ruff, mypy, pytest, EditorConfig, and pre-commit.
-
-The root `Makefile` and GitHub Actions workflows are orchestration layers only. Concrete implementations live in `scripts/`. Separating orchestration from script implementations keeps local development, git hooks, and GitHub Actions CI idempotent and debuggable.
-
-## Proposed handbook taxonomy
-
-Handbook documents will later live in cohesive domain directories. This scaffold does not create empty domain directories.
-
-- `values/` holds cultural values and operating stance.
-- `documentation/` holds rules for where project knowledge lives and how history is reconstructed.
-- `communication/` holds rules for expressing facts, inferences, proposals, and uncertainty.
-- `collaboration/` holds Issue, Pull Request, and Commit responsibilities.
-- `quality/` holds lint, verification, and maintainability constraints.
-- `autonomy/` holds agent work selection, budgets, halt conditions, and project viability.
-
-`handbook/AGENTS.md` defines the authoring schema, fidelity rules, and lexical naming specification.
+Install `uv`, then run `make help` to list all available targets. The full local and CI gate is `make verify-ci`.

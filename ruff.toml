@@ -26,13 +26,14 @@ ignore = [
 ]
 
 [lint.isort]
-known-first-party = ["commit_msg", "playbook"]
+known-first-party = ["check_playbook", "commit_msg"]
 
 [lint.mccabe]
 max-complexity = 10
 
 [lint.per-file-ignores]
 "scripts/cli.py" = ["T20"]
+"scripts/check_playbook.py" = ["T20"]
 "scripts/tests/**" = ["S101"]
 "scripts/tests/test_*.py" = ["E402"]
 
