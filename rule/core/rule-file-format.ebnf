@@ -1,0 +1,64 @@
+(* rule/core/rule-file-format.ebnf *)
+(* ebnf subset version: 1 *)
+(* format: two-space indent; rule name, =, expression, and ; use separate lines *)
+
+(* ========================================================================== *)
+(* RULE FILE FORMAT                                                           *)
+(* ========================================================================== *)
+
+(* path: rule/<domain>/<name>.rule.md or AGENTS.md *)
+rule_file
+  = header , body , footer
+  ;
+
+header
+  = path_comment , desc_comment , eol
+  ;
+
+path_comment
+  = "<!-- @path[" , path , "] -->" , eol
+  ;
+
+desc_comment
+  = "<!--" , desc , "-->" , eol
+  ;
+
+path
+  = ? repository-relative posix path ?
+  ;
+
+desc
+  = ? regex:/[^\n\r]*/ ?
+  ;
+
+body
+  = body_element , { body_element }
+  ;
+
+body_element
+  = scope , list
+  ;
+
+scope
+  = ? regex:/[A-Z][A-Z ]*/ ? , eol
+  ;
+
+list
+  = item , { item } , eol
+  ;
+
+item
+  = "- " , text , eol
+  ;
+
+footer
+  = "---" , eol
+  ;
+
+text
+  = ? regex:/[^\n\r]*/ ?
+  ;
+
+eol
+  = "\n"
+  ;
