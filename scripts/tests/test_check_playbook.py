@@ -43,7 +43,7 @@ def _minimal_repo(tmp_path: Path) -> Path:
     )
     _write(
         tmp_path,
-        "reference/values/source.md",
+        "reference/source.md",
         "# Verbatim Source\n\n" + ("line\n" * 200),
     )
     return tmp_path
@@ -106,7 +106,7 @@ def test_broken_reference_pointer_fails(tmp_path: Path) -> None:
     _write(
         repo,
         "rule/core/ref.rule.md",
-        "<!-- @path[rule/core/ref.rule.md] -->\n<!-- summary -->\n\nREF\n- see <reference/missing/file.md>\n\n---\n",
+        "<!-- @path[rule/core/ref.rule.md] -->\n<!-- summary -->\n\nREF\n- see <reference/missing.md>\n\n---\n",
     )
     errors = check_repo(repo).errors
     assert any("broken reference pointer" in err for err in errors)

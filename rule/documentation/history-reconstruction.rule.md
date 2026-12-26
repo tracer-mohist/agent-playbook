@@ -18,7 +18,7 @@ TOOLING
 - report missing, unverified, or inaccessible platform capabilities explicitly instead of assuming unverified APIs or inventing facts
 
 REFERENCE
-- conceptual background in <reference/documentation/evolution-history-essay.md>
-- implementation specification in <reference/documentation/file-history-spec.md>
+- conceptual background in <reference/evolution-history-essay.md>
+- implementation specification in <reference/file-history-spec.md>
 
 ---

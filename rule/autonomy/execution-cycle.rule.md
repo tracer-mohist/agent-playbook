@@ -33,6 +33,6 @@ COMPLEXITY
 - prefer incremental, independently verifiable changes over speculative rewrites
 
 REFERENCE
-- full autonomous seed context in <reference/agent-cairn/autonomous-evolution-seed.md>
+- full autonomous seed context in <reference/autonomous-evolution-seed.md>
 
 ---

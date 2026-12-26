@@ -28,6 +28,6 @@ SEPARATION
 - keep physical workspace structure, identity, metadata, and file operations in workspace tooling without turning it into a scheduler
 
 REFERENCE
-- full protocol in <reference/autonomy/resource-halting-protocol.md>
+- full protocol in <reference/resource-halting-protocol.md>
 
 ---
