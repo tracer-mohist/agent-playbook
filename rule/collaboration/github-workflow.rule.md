@@ -9,7 +9,7 @@ TEMPLATES
 - maintain exactly one unified Pull Request template for all changes
 
 LIFECYCLE
-- use GitHub-native Issues, Pull Requests, reviews, labels, milestones, references, and CI checks as the collaboration system
+- use GitHub-native Issues, Pull Requests, reviews, labels, milestones, references, and Continuous Integration (CI) checks as the collaboration system
 - avoid redundant metadata, parallel tracking systems, or unnecessary procedural layers
 - keep collaboration rules objective and equally applicable to human contributors and autonomous agents
 - preserve explicit traceability across requirements, Pull Requests, Commits, and verification evidence

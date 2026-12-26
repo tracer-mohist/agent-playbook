@@ -2,7 +2,7 @@
 <!-- constructive technical communication and repository language rules -->
 
 LANGUAGE
-- write all natural language inside Git repositories in english, including commits, code comments, rules, and documentation
+- write all natural language inside Git repositories in English, including commits, code comments, rules, and documentation
 - use formal, plain, neutral, evidence-based technical language with stable terminology
 - prefer ordinary vocabulary, concrete subjects, actions, conditions, and outcomes over vague prose
 

@@ -6,7 +6,7 @@ FORM
 - treat the complement of the target set as forbidden
 - mark an unclear target set as `[pending]` and confirm it with a human
 - carry one coherent concept per rule file and one item per line
-- write imperative sentences in plain english with conditions first
+- write imperative sentences in plain English with conditions first
 - distinguish `if` from `only if` and use natural relation words instead of arrows or symbols
 - expand an abbreviation at its first use
 

@@ -2,7 +2,7 @@
 <!-- lexical and inline text conventions for rules, comments, and docs -->
 
 LANGUAGE
-- write all natural language inside the repository in english
+- write all natural language inside the repository in English
 - keep vocabulary simple, formal, neutral, and direct
 - prefer lists and complete ideas over Markdown tables
 
@@ -20,7 +20,7 @@ DELIMITERS
 - open every fenced code block with a language tag
 
 PROSE
-- write in natural english word order and connect context with prepositions
+- write in natural English word order and connect context with prepositions
 - omit the trailing period on list items, short notes, and fragments
 - end complete standalone statements in user-facing documents with a period
 

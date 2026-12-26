@@ -11,7 +11,7 @@ DIMENSIONS
 
 ENFORCEMENT
 - justify every strict rule by collaboration value in readability, reviewability, and long-term maintainability
-- back every mandatory rule with automated local and CI gates using authoritative repository targets
+- back every mandatory rule with automated local and Continuous Integration (CI) gates using authoritative repository targets
 - require explicit scope and rationale for any rule exception and avoid silent suppressions
 - prioritize tests on fragile or unstable boundaries and omit bloated tests that add maintenance cost without behavioral value
 

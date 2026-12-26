@@ -14,7 +14,7 @@ CYCLE
 AUTHORITY
 - act autonomously on local fixes, regression tests, bounded refactors, docs, and lint repairs
 - prepare proposals without silent edits for public contracts, persistent metadata, security boundaries, or core architecture
-- never delete user data, force-push, rewrite shared history, weaken CI gates, publish unauthorized releases, or expose secrets
+- never delete user data, force-push, rewrite shared history, weaken Continuous Integration (CI) gates, publish unauthorized releases, or expose secrets
 - prefer isolated branches and Pull Requests over direct writes to protected branches
 
 RECOVERY
