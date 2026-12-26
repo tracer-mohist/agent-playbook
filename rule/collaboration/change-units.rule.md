@@ -17,6 +17,7 @@ COMMIT
 - define a Commit as an atomic, logically coherent step in development history
 - follow Conventional Commits 1.0.0 so commit history remains readable and machine-checkable
 - keep Commit boundaries independent from Pull Request boundaries
+- keep squash-merge commit messages conformant to the repository commit format without raw auto-generated commit lists
 
 RELATIONSHIP
 - let Issues establish what should hold, Pull Requests organize and deliver changes, Commits record logical steps, and verification prove acceptance criteria
